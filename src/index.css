@@ -1,0 +1,43 @@
+.table-design {
+  width: 1020px;
+}
+
+@media (max-width: 1300px) {
+  .table-design {
+    width: 800px;
+  }
+}
+
+@media (max-width: 1152px) {
+  .table-design {
+    width: 800px;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .table-design {
+    width: 500px;
+  }
+}
+
+@media (max-width: 576px) {
+  .table-design {
+    width: 500px;
+  }
+}
+
+@media (max-width: 420px) {
+  .table-design {
+    width: 500px;
+  }
+}
+
+/* Hide scrollbar for Buffalo game slider */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
