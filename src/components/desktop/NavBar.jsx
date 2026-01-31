@@ -183,13 +183,13 @@ const handleLogout = async () => {
               <>
                 <button 
                   onClick={() => setShowLogin(true)} 
-                  className="px-1 py-1 rounded-lg bg-[#23243a] text-white font-semibold hover:bg-yellow-400 hover:text-black transition text-sm "
+                  className="px-1 py-1 rounded-lg bg-[#23243a] text-white font-semibold hover:bg-yellow-400 hover:text-black transition text-xs "
                 >
                   {content?.auth?.login || "Login"}
                 </button>
                 <button
                   onClick={() => setShowRegister(true)} 
-                  className="px-1 py-1 rounded-lg bg-yellow-400 text-black font-semibold hover:bg-yellow-500 transition text-sm "
+                  className="px-1 py-1 rounded-lg bg-yellow-400 text-black font-semibold hover:bg-yellow-500 transition text-xs "
                 >
                   {content?.auth?.register || "Join Now"}
             </button>

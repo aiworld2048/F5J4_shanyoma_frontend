@@ -26,9 +26,8 @@ const BuffaloGameRoom = ({ gameId, roomId, onBack }) => {
           body: JSON.stringify({
             type_id: 1,
             provider_id: 23,
-            game_id: gameId || 23,
+            game_id: gameId,
             room_id: roomId,
-            site_prefix: "sym",
           }),
         });
 
@@ -45,13 +44,8 @@ const BuffaloGameRoom = ({ gameId, roomId, onBack }) => {
         if (data.code === 1) {
           // Use the URL from API response (exact provider format)
           setGameUrl(data.Url || data.game_url);
-          // Store game and room info from API response
-          if (data.game_info) {
-            setGameInfo(data.game_info);
-          }
-          if (data.room_info) {
-            setRoomInfo(data.room_info);
-          }
+          setGameInfo(data.game_info || null);
+          setRoomInfo(data.room_info || null);
         } else {
           setError(data.msg || "Failed to launch game");
         }
@@ -63,10 +57,16 @@ const BuffaloGameRoom = ({ gameId, roomId, onBack }) => {
       }
     };
 
-    if (user && roomId) {
+    if (user && gameId && roomId) {
       launchGame();
     }
-  }, [user, roomId]);
+  }, [user, gameId, roomId]);
+
+  // Extract game name and room number from game info or use defaults
+  const gameName = gameInfo?.name || "Buffalo Game";
+  const roomNumber = roomInfo?.roomNumber || `Room ${roomId}`;
+  const minBet = roomInfo?.minBet || 0;
+  const rtp = roomInfo?.rtp || gameInfo?.rtp || "95%";
 
   if (loading) {
     return (
@@ -75,7 +75,7 @@ const BuffaloGameRoom = ({ gameId, roomId, onBack }) => {
           <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-yellow-400 mx-auto mb-4"></div>
           <h2 className="text-2xl font-bold text-yellow-400 mb-2">Loading Game Room...</h2>
           <p className="text-gray-300">
-            Preparing game for you
+            Preparing {gameName} for you
           </p>
         </div>
       </div>
@@ -94,9 +94,11 @@ const BuffaloGameRoom = ({ gameId, roomId, onBack }) => {
               <p className="text-yellow-400 text-sm">
                 <strong>Your Balance:</strong> {user?.balance?.toLocaleString() || 0}
               </p>
-              <p className="text-yellow-400 text-sm">
-                <strong>Required:</strong> {roomInfo?.min_bet?.toLocaleString() || 'N/A'}
-              </p>
+              {minBet > 0 && (
+                <p className="text-yellow-400 text-sm">
+                  <strong>Required:</strong> {minBet.toLocaleString()}
+                </p>
+              )}
               <p className="text-gray-300 text-xs mt-2">
                 Please choose a room that matches your balance level.
               </p>
@@ -144,10 +146,10 @@ const BuffaloGameRoom = ({ gameId, roomId, onBack }) => {
             </button>
             <div>
               <h1 className="text-2xl font-bold text-black">
-                {gameInfo?.name || 'Buffalo Game'} {roomInfo?.room_number ? `(${roomInfo.room_number})` : ''}
+                {gameName} {roomNumber}
               </h1>
               <p className="text-black/80">
-                {roomInfo?.level || 'Game'} Level • RTP: {roomInfo?.rtp ? `${roomInfo.rtp}%` : 'N/A'}
+                RTP: {rtp}
               </p>
             </div>
           </div>
@@ -159,12 +161,14 @@ const BuffaloGameRoom = ({ gameId, roomId, onBack }) => {
                 {user?.balance?.toLocaleString() || 0}
               </p>
             </div>
-            <div className="text-right">
-              <p className="text-black/80 text-sm">Min Bet</p>
-              <p className="text-black font-bold text-xl">
-                {roomInfo?.min_bet?.toLocaleString() || 'N/A'}
-              </p>
-            </div>
+            {minBet > 0 && (
+              <div className="text-right">
+                <p className="text-black/80 text-sm">Min Bet</p>
+                <p className="text-black font-bold text-xl">
+                  {minBet.toLocaleString()}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
